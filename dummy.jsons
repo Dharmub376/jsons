@@ -2,49 +2,170 @@
   "meta": {
     "requestId": "req_9f8a2c71",
     "timestamp": "2025-12-18T05:45:00Z",
-    "status": "success"
+    "status": "success",
+    "apiVersion": "v1.0.0",
+    "environment": "development"
   },
+
+  "auth": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9",
+    "refreshToken": "rfr_82jf93kd02",
+    "expiresIn": 3600
+  },
+
   "user": {
     "id": "usr_1024",
     "name": "Alex Johnson",
     "email": "alex.johnson@example.com",
     "role": "admin",
+    "permissions": [
+      "manage_users",
+      "manage_products",
+      "view_reports"
+    ],
+    "profile": {
+      "avatarUrl": "https://example.com/avatar.png",
+      "phone": "+1-555-0189",
+      "address": {
+        "street": "221B Market Street",
+        "city": "New York",
+        "state": "NY",
+        "country": "USA",
+        "zipCode": "10001"
+      }
+    },
     "isActive": true,
+    "lastLogin": "2025-12-17T22:15:00Z",
     "createdAt": "2025-01-10T09:30:00Z"
   },
+
   "store": {
     "id": "str_501",
     "name": "Urban Mart",
     "currency": "USD",
-    "location": "New York, USA",
+    "timezone": "America/New_York",
+    "businessHours": {
+      "open": "09:00",
+      "close": "21:00"
+    },
     "contact": {
       "phone": "+1-555-0189",
       "email": "support@urbanmart.com"
+    },
+    "settings": {
+      "taxRate": 8.25,
+      "allowGuestCheckout": true,
+      "maintenanceMode": false
     }
   },
+
+  "categories": [
+    {
+      "categoryId": "cat_01",
+      "name": "Electronics",
+      "isActive": true
+    },
+    {
+      "categoryId": "cat_02",
+      "name": "Footwear",
+      "isActive": true
+    }
+  ],
+
   "products": [
     {
       "productId": "prd_001",
       "name": "Wireless Headphones",
-      "category": "Electronics",
+      "categoryId": "cat_01",
       "price": 129.99,
+      "discount": 10,
       "stock": 45,
-      "status": "available"
+      "rating": 4.5,
+      "tags": ["wireless", "bluetooth", "audio"],
+      "status": "available",
+      "createdAt": "2025-11-20T10:00:00Z"
     },
     {
       "productId": "prd_002",
       "name": "Running Shoes",
-      "category": "Footwear",
+      "categoryId": "cat_02",
       "price": 89.50,
+      "discount": 0,
       "stock": 0,
-      "status": "out_of_stock"
+      "rating": 4.1,
+      "tags": ["sports", "comfort"],
+      "status": "out_of_stock",
+      "createdAt": "2025-11-22T15:40:00Z"
     }
   ],
+
+  "cart": {
+    "cartId": "crt_778",
+    "items": [
+      {
+        "productId": "prd_001",
+        "quantity": 2,
+        "price": 129.99
+      }
+    ],
+    "subtotal": 259.98,
+    "tax": 21.45,
+    "total": 281.43
+  },
+
   "order": {
     "orderId": "ord_7781",
-    "totalAmount": 219.49,
+    "items": [
+      {
+        "productId": "prd_001",
+        "quantity": 2,
+        "price": 129.99
+      }
+    ],
+    "totalAmount": 281.43,
     "paymentStatus": "paid",
     "orderStatus": "processing",
+    "shipping": {
+      "method": "standard",
+      "cost": 10.00,
+      "address": {
+        "street": "221B Market Street",
+        "city": "New York",
+        "state": "NY",
+        "country": "USA",
+        "zipCode": "10001"
+      }
+    },
     "placedAt": "2025-12-17T14:20:00Z"
-  }
+  },
+
+  "payments": [
+    {
+      "paymentId": "pay_5521",
+      "method": "card",
+      "provider": "Visa",
+      "amount": 281.43,
+      "currency": "USD",
+      "status": "successful",
+      "paidAt": "2025-12-17T14:21:10Z"
+    }
+  ],
+
+  "notifications": [
+    {
+      "type": "email",
+      "title": "Order Confirmed",
+      "message": "Your order ord_7781 has been successfully placed.",
+      "sentAt": "2025-12-17T14:22:00Z"
+    }
+  ],
+
+  "auditLogs": [
+    {
+      "action": "LOGIN",
+      "performedBy": "usr_1024",
+      "ipAddress": "192.168.1.10",
+      "timestamp": "2025-12-17T22:15:00Z"
+    }
+  ]
 }
