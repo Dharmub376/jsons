@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "requestId": "req_9f8a2c71",
+    "timestamp": "2025-12-18T05:45:00Z",
+    "status": "success"
+  },
+  "user": {
+    "id": "usr_1024",
+    "name": "Alex Johnson",
+    "email": "alex.johnson@example.com",
+    "role": "admin",
+    "isActive": true,
+    "createdAt": "2025-01-10T09:30:00Z"
+  },
+  "store": {
+    "id": "str_501",
+    "name": "Urban Mart",
+    "currency": "USD",
+    "location": "New York, USA",
+    "contact": {
+      "phone": "+1-555-0189",
+      "email": "support@urbanmart.com"
+    }
+  },
+  "products": [
+    {
+      "productId": "prd_001",
+      "name": "Wireless Headphones",
+      "category": "Electronics",
+      "price": 129.99,
+      "stock": 45,
+      "status": "available"
+    },
+    {
+      "productId": "prd_002",
+      "name": "Running Shoes",
+      "category": "Footwear",
+      "price": 89.50,
+      "stock": 0,
+      "status": "out_of_stock"
+    }
+  ],
+  "order": {
+    "orderId": "ord_7781",
+    "totalAmount": 219.49,
+    "paymentStatus": "paid",
+    "orderStatus": "processing",
+    "placedAt": "2025-12-17T14:20:00Z"
+  }
+}
